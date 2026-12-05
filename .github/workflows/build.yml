@@ -5,11 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o project.zip1.zip
-      - run: |
-          D=app/src/main/java/com/klodik/app
-          sed -i 's/android.graphics.DisplayMetrics/android.util.DisplayMetrics/; s/P = 6 \* d/P = 3 * d/; s/prop = 40 \* d/prop = 22 * d/; s/setTextSize(22 \* d)/setTextSize(12 * d)/; s/\* 12 \* d : 0/* 6 * d : 0/; s/330 : 80/200 : 45/' $D/PetView.java
-          sed -i 's/34 \* d/22 * d/' $D/BubbleView.java
+      - run: unzip -o klodik_v3*.zip
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
