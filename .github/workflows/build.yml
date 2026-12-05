@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o project.zip1.zip
+      - run: sed -i 's/android.graphics.DisplayMetrics/android.util.DisplayMetrics/' app/src/main/java/com/klodik/app/PetView.java
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
       - uses: gradle/actions/setup-gradle@v4
